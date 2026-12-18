@@ -2,10 +2,10 @@ import { ExternalLink, Pencil, Tag, Trash2 } from 'lucide-react';
 
 export default function ArchiveCard({ item, isAdmin, onEdit, onDelete }) {
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md">
+    <article className="flex flex-col justify-between rounded-2xl border border-teal-100/80 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-teal-200 hover:shadow-md">
       <div>
         <div className="mb-3 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+          <span className="inline-flex items-center rounded-md bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-700">
             {item.type}
           </span>
           <div className="flex items-center gap-1">
@@ -49,7 +49,7 @@ export default function ArchiveCard({ item, isAdmin, onEdit, onDelete }) {
           {(item.tags || []).map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700"
+              className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700"
             >
               <Tag className="h-3 w-3" />
               {tag}
@@ -61,7 +61,7 @@ export default function ArchiveCard({ item, isAdmin, onEdit, onDelete }) {
           href={item.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-900 hover:text-white"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-teal-100 bg-teal-50/60 px-4 py-2 text-sm font-semibold text-teal-800 transition-colors hover:bg-teal-600 hover:text-white"
         >
           강의자료 / 원문 열기
           <ExternalLink className="h-4 w-4" />

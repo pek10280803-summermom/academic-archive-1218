@@ -98,7 +98,7 @@ export default function DraftsView({
             <button
               type="button"
               onClick={openNewForm}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-700"
             >
               <Plus className="h-4 w-4" />새 초고 작성
             </button>
@@ -187,7 +187,7 @@ export default function DraftsView({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
             >
               <Check className="h-4 w-4" />
               {isSubmitting
@@ -230,7 +230,7 @@ export default function DraftsView({
                   {(draft.tags || []).map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600"
+                      className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700"
                     >
                       #{tag}
                     </span>

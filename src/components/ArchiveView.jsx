@@ -134,7 +134,7 @@ export default function ArchiveView({
             <button
               type="button"
               onClick={openNewForm}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-700"
             >
               <Plus className="h-4 w-4" />
               강의자료 추가
@@ -262,7 +262,7 @@ export default function ArchiveView({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
             >
               <Check className="h-4 w-4" />
               {isSubmitting
@@ -308,8 +308,8 @@ export default function ArchiveView({
               onClick={() => setSelectedTag(tag)}
               className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                 selectedTag === tag
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-teal-600 text-white'
+                  : 'bg-sky-50 text-slate-600 hover:bg-sky-100'
               }`}
             >
               {tag}
@@ -342,7 +342,7 @@ export default function ArchiveView({
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-4 rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+            className="mt-4 rounded-xl bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700"
           >
             필터 초기화
           </button>
