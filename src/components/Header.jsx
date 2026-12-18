@@ -26,14 +26,14 @@ export default function Header({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
-          <nav className="flex gap-1.5 rounded-xl bg-teal-50/80 p-1">
+          <nav className="flex gap-1.5 rounded-xl bg-slate-100/80 p-1">
             <button
               type="button"
               onClick={() => onTabChange('lectures')}
               className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all ${
                 activeTab === 'lectures'
-                  ? 'bg-white text-teal-800 shadow-sm'
-                  : 'text-slate-600 hover:text-teal-700'
+                  ? 'bg-emerald-50 text-emerald-800 shadow-sm ring-1 ring-emerald-200/70'
+                  : 'text-slate-600 hover:text-emerald-700'
               }`}
             >
               <BookOpen className="h-4 w-4" />
@@ -44,8 +44,8 @@ export default function Header({
               onClick={() => onTabChange('design')}
               className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all ${
                 activeTab === 'design'
-                  ? 'bg-white text-teal-800 shadow-sm'
-                  : 'text-slate-600 hover:text-teal-700'
+                  ? 'bg-sky-50 text-sky-800 shadow-sm ring-1 ring-sky-200/70'
+                  : 'text-slate-600 hover:text-sky-700'
               }`}
             >
               <Layers className="h-4 w-4" />

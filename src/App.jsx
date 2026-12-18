@@ -140,7 +140,11 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f3faf8] text-slate-800">
+    <div
+      className={`min-h-screen text-slate-800 transition-colors duration-300 ${
+        activeTab === 'lectures' ? 'bg-[#f2faf6]' : 'bg-[#f2f7fc]'
+      }`}
+    >
       <Header
         activeTab={activeTab}
         onTabChange={setActiveTab}

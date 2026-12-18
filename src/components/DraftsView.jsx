@@ -81,7 +81,7 @@ export default function DraftsView({
 
   return (
     <section className="space-y-6">
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border border-sky-100 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-base font-bold text-slate-900">
             수업교안 설계 · 중간 산출물
@@ -98,7 +98,7 @@ export default function DraftsView({
             <button
               type="button"
               onClick={openNewForm}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-700"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-700"
             >
               <Plus className="h-4 w-4" />새 초고 작성
             </button>
@@ -187,7 +187,7 @@ export default function DraftsView({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
             >
               <Check className="h-4 w-4" />
               {isSubmitting
@@ -209,7 +209,7 @@ export default function DraftsView({
           {drafts.map((draft) => (
             <article
               key={draft.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+              className="flex flex-col justify-between rounded-2xl border border-sky-100/90 bg-white p-6 shadow-xs"
             >
               <div>
                 <div className="mb-2 flex items-start justify-between gap-3">
