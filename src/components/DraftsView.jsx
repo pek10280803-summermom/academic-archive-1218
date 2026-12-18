@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Plus,
   Pencil,
@@ -7,7 +7,17 @@ import {
   Check,
   X,
   Lock,
+  Sparkles,
+  KeyRound,
+  Loader2,
+  RotateCcw,
 } from 'lucide-react';
+import {
+  generateLessonDraft,
+  getSavedGeminiApiKey,
+  removeGeminiApiKey,
+  saveGeminiApiKey,
+} from '../services/geminiService';
 
 const EMPTY_FORM = { title: '', content: '', tagsText: '' };
 
@@ -24,6 +34,16 @@ export default function DraftsView({
   const [editingId, setEditingId] = useState(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // 관리자 전용 Gemini API 키 & AI 생성 상태
+  const [savedKey, setSavedKey] = useState(() => getSavedGeminiApiKey());
+  const [keyInput, setKeyInput] = useState('');
+  const [isKeyPanelOpen, setIsKeyPanelOpen] = useState(false);
+  const [aiTopic, setAiTopic] = useState('');
+  const [aiPreview, setAiPreview] = useState(null);
+  const [aiError, setAiError] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
+  const abortRef = useRef(null);
 
   const openNewForm = () => {
     setEditingId(null);
@@ -79,6 +99,71 @@ export default function DraftsView({
     }
   };
 
+  const handleSaveApiKey = (e) => {
+    e.preventDefault();
+    const trimmed = keyInput.trim();
+    if (!trimmed) return;
+    saveGeminiApiKey(trimmed);
+    setSavedKey(trimmed);
+    setKeyInput('');
+    setIsKeyPanelOpen(false);
+    setAiError('');
+  };
+
+  const handleDeleteApiKey = () => {
+    removeGeminiApiKey();
+    setSavedKey('');
+    setKeyInput('');
+  };
+
+  const handleGenerateAi = async (e) => {
+    if (e) e.preventDefault();
+    if (!isAdmin) return;
+
+    setAiError('');
+    setAiPreview(null);
+    setIsGenerating(true);
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    try {
+      const result = await generateLessonDraft({
+        topic: aiTopic,
+        apiKey: savedKey,
+        signal: controller.signal,
+      });
+      setAiPreview(result);
+    } catch (err) {
+      setAiError(err.message || 'AI 초고 생성 중 오류가 발생했습니다.');
+    } finally {
+      setIsGenerating(false);
+      abortRef.current = null;
+    }
+  };
+
+  const handleCancelGenerate = () => {
+    if (abortRef.current) {
+      abortRef.current.abort();
+    }
+  };
+
+  const handleSaveAiPreview = async () => {
+    if (!aiPreview || !isAdmin) return;
+    setIsSubmitting(true);
+    try {
+      await onAdd({
+        title: aiPreview.title,
+        content: aiPreview.content,
+        tags: aiPreview.tags,
+      });
+      setAiPreview(null);
+      setAiTopic('');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <section className="space-y-6">
       <div className="flex flex-col gap-3 rounded-2xl border border-sky-100 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
@@ -88,21 +173,35 @@ export default function DraftsView({
           </h2>
           <p className="text-xs text-slate-500">
             {isAdmin
-              ? '아직 수업 전인 교안 아이디어와 중간 산출물을 자유롭게 작성·수정·삭제할 수 있습니다.'
+              ? '아직 수업 전인 교안 아이디어와 중간 산출물을 직접 작성하거나 AI로 초고를 생성할 수 있습니다.'
               : '수업교안 설계 과정의 중간 산출물을 열람할 수 있습니다. (작성·수정은 관리자 전용)'}
           </p>
         </div>
 
         {isAdmin ? (
-          !isFormOpen && (
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={openNewForm}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-700"
+              onClick={() => setIsKeyPanelOpen((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                savedKey
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                  : 'border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100'
+              }`}
             >
-              <Plus className="h-4 w-4" />새 초고 작성
+              <KeyRound className="h-3.5 w-3.5" />
+              {savedKey ? 'Gemini API 키 설정됨' : 'Gemini API 키 설정'}
             </button>
-          )
+            {!isFormOpen && (
+              <button
+                type="button"
+                onClick={openNewForm}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-sky-700"
+              >
+                <Plus className="h-4 w-4" />새 초고 작성
+              </button>
+            )}
+          </div>
         ) : (
           <div className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-xs font-medium text-slate-600">
             <Lock className="h-3.5 w-3.5" />
@@ -110,6 +209,154 @@ export default function DraftsView({
           </div>
         )}
       </div>
+
+      {isAdmin && isKeyPanelOpen && (
+        <div className="rounded-2xl border border-sky-200 bg-white p-5 shadow-xs">
+          <div className="mb-3 flex items-center justify-between">
+            <div>
+              <h3 className="text-sm font-bold text-slate-900">
+                Gemini API 키 설정 (내 브라우저에만 저장)
+              </h3>
+              <p className="text-xs text-slate-500">
+                입력한 키는 현재 브라우저의 localStorage에만 저장되며, 서버나
+                GitHub에는 절대 전송·저장되지 않습니다.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsKeyPanelOpen(false)}
+              className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <form
+            onSubmit={handleSaveApiKey}
+            className="flex flex-col gap-2 sm:flex-row"
+          >
+            <input
+              type="password"
+              value={keyInput}
+              onChange={(e) => setKeyInput(e.target.value)}
+              placeholder={
+                savedKey
+                  ? '새 API 키로 변경하려면 입력하세요 (AIza...)'
+                  : 'Google AI Studio에서 발급받은 API 키 입력 (AIza...)'
+              }
+              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-sky-400 focus:bg-white focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
+            >
+              키 저장
+            </button>
+            {savedKey && (
+              <button
+                type="button"
+                onClick={handleDeleteApiKey}
+                className="rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-100"
+              >
+                키 삭제
+              </button>
+            )}
+          </form>
+        </div>
+      )}
+
+      {isAdmin && (
+        <div className="rounded-2xl border border-sky-200/80 bg-gradient-to-br from-white to-sky-50/60 p-5 shadow-xs">
+          <div className="mb-3 flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-sky-600" />
+            <h3 className="text-sm font-bold text-slate-900">
+              AI 교안 · 아이디어 초고 생성 (gemini-3.5-flash-lite)
+            </h3>
+          </div>
+
+          <form
+            onSubmit={handleGenerateAi}
+            className="flex flex-col gap-2 sm:flex-row"
+          >
+            <input
+              type="text"
+              value={aiTopic}
+              onChange={(e) => setAiTopic(e.target.value)}
+              placeholder="예: 비전공자를 위한 파이썬 데이터 시각화 2시간 워크숍"
+              className="flex-1 rounded-xl border border-sky-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
+            />
+            {isGenerating ? (
+              <button
+                type="button"
+                onClick={handleCancelGenerate}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                <Loader2 className="h-4 w-4 animate-spin text-sky-600" />
+                생성 취소
+              </button>
+            ) : (
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-700"
+              >
+                <Sparkles className="h-4 w-4" />
+                AI 초고 생성
+              </button>
+            )}
+          </form>
+
+          {aiError && (
+            <div className="mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
+              {aiError}
+            </div>
+          )}
+
+          {aiPreview && (
+            <div className="mt-4 space-y-3 rounded-xl border border-sky-200 bg-white p-5">
+              <div className="flex items-start justify-between gap-2">
+                <h4 className="text-base font-bold text-slate-900">
+                  {aiPreview.title}
+                </h4>
+                <span className="shrink-0 rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-sky-700">
+                  AI 생성 미리보기
+                </span>
+              </div>
+              <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">
+                {aiPreview.content}
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {(aiPreview.tags || []).map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+              <div className="flex flex-wrap justify-end gap-2 border-t border-slate-100 pt-3">
+                <button
+                  type="button"
+                  onClick={handleGenerateAi}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  다시 생성
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSaveAiPreview}
+                  disabled={isSubmitting}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+                >
+                  <Check className="h-3.5 w-3.5" />
+                  {isSubmitting ? '저장 중...' : 'Firestore에 바로 저장'}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {error && (
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
@@ -269,7 +516,7 @@ export default function DraftsView({
           </p>
           <p className="mt-1 text-sm text-slate-500">
             {isAdmin
-              ? '우측 상단의 "새 초고 작성" 버튼을 눌러 첫 노트를 기록해 보세요.'
+              ? '위 AI 초고 생성기나 "새 초고 작성" 버튼을 이용해 보세요.'
               : '관리자가 노트를 등록하면 이곳에 표시됩니다.'}
           </p>
         </div>
