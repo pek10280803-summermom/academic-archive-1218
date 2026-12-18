@@ -166,12 +166,12 @@ export default function DraftsView({
 
   return (
     <section className="space-y-6">
-      <div className="flex flex-col gap-3 rounded-2xl border border-sky-100 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border border-orange-100 bg-[#fffdf9] p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-base font-bold text-slate-900">
+          <h2 className="text-base font-bold text-orange-950">
             수업교안 설계 · 중간 산출물
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-stone-500">
             {isAdmin
               ? '아직 수업 전인 교안 아이디어와 중간 산출물을 직접 작성하거나 AI로 초고를 생성할 수 있습니다.'
               : '수업교안 설계 과정의 중간 산출물을 열람할 수 있습니다. (작성·수정은 관리자 전용)'}
@@ -185,8 +185,8 @@ export default function DraftsView({
               onClick={() => setIsKeyPanelOpen((prev) => !prev)}
               className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 savedKey
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                  : 'border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100'
+                  ? 'border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100'
+                  : 'border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100'
               }`}
             >
               <KeyRound className="h-3.5 w-3.5" />
@@ -196,14 +196,14 @@ export default function DraftsView({
               <button
                 type="button"
                 onClick={openNewForm}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-sky-700"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange-800"
               >
                 <Plus className="h-4 w-4" />새 초고 작성
               </button>
             )}
           </div>
         ) : (
-          <div className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-xs font-medium text-slate-600">
+          <div className="inline-flex items-center gap-1.5 rounded-xl bg-orange-100 px-3 py-2 text-xs font-medium text-stone-600">
             <Lock className="h-3.5 w-3.5" />
             읽기 전용 모드
           </div>
@@ -211,13 +211,13 @@ export default function DraftsView({
       </div>
 
       {isAdmin && isKeyPanelOpen && (
-        <div className="rounded-2xl border border-sky-200 bg-white p-5 shadow-xs">
+        <div className="rounded-2xl border border-orange-200 bg-[#fffdf9] p-5 shadow-xs">
           <div className="mb-3 flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-bold text-orange-950">
                 Gemini API 키 설정 (내 브라우저에만 저장)
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-stone-500">
                 입력한 키는 현재 브라우저의 localStorage에만 저장되며, 서버나
                 GitHub에는 절대 전송·저장되지 않습니다.
               </p>
@@ -225,7 +225,7 @@ export default function DraftsView({
             <button
               type="button"
               onClick={() => setIsKeyPanelOpen(false)}
-              className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+              className="rounded-lg p-1 text-stone-400 hover:bg-orange-100"
             >
               <X className="h-4 w-4" />
             </button>
@@ -244,11 +244,11 @@ export default function DraftsView({
                   ? '새 API 키로 변경하려면 입력하세요 (AIza...)'
                   : 'Google AI Studio에서 발급받은 API 키 입력 (AIza...)'
               }
-              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-sky-400 focus:bg-white focus:outline-none"
+              className="flex-1 rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-2 text-sm text-orange-950 focus:border-orange-400 focus:bg-white focus:outline-none"
             />
             <button
               type="submit"
-              className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
+              className="rounded-xl bg-orange-700 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-800"
             >
               키 저장
             </button>
@@ -266,10 +266,10 @@ export default function DraftsView({
       )}
 
       {isAdmin && (
-        <div className="rounded-2xl border border-sky-200/80 bg-gradient-to-br from-white to-sky-50/60 p-5 shadow-xs">
+        <div className="rounded-2xl border border-orange-200/80 bg-gradient-to-br from-white to-orange-50/60 p-5 shadow-xs">
           <div className="mb-3 flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-sky-600" />
-            <h3 className="text-sm font-bold text-slate-900">
+            <Sparkles className="h-4 w-4 text-orange-600" />
+            <h3 className="text-sm font-bold text-orange-950">
               AI 교안 · 아이디어 초고 생성 (gemini-3.5-flash-lite)
             </h3>
           </div>
@@ -283,21 +283,21 @@ export default function DraftsView({
               value={aiTopic}
               onChange={(e) => setAiTopic(e.target.value)}
               placeholder="예: 비전공자를 위한 파이썬 데이터 시각화 2시간 워크숍"
-              className="flex-1 rounded-xl border border-sky-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
+              className="flex-1 rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-sm text-orange-950 placeholder:text-stone-400 focus:border-orange-400 focus:outline-none"
             />
             {isGenerating ? (
               <button
                 type="button"
                 onClick={handleCancelGenerate}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-orange-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 hover:bg-orange-50"
               >
-                <Loader2 className="h-4 w-4 animate-spin text-sky-600" />
+                <Loader2 className="h-4 w-4 animate-spin text-orange-600" />
                 생성 취소
               </button>
             ) : (
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-700"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-800"
               >
                 <Sparkles className="h-4 w-4" />
                 AI 초고 생성
@@ -312,33 +312,33 @@ export default function DraftsView({
           )}
 
           {aiPreview && (
-            <div className="mt-4 space-y-3 rounded-xl border border-sky-200 bg-white p-5">
+            <div className="mt-4 space-y-3 rounded-xl border border-orange-200 bg-[#fffdf9] p-5">
               <div className="flex items-start justify-between gap-2">
-                <h4 className="text-base font-bold text-slate-900">
+                <h4 className="text-base font-bold text-orange-950">
                   {aiPreview.title}
                 </h4>
-                <span className="shrink-0 rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-sky-700">
+                <span className="shrink-0 rounded-md bg-orange-50 px-2 py-0.5 text-[11px] font-semibold text-orange-700">
                   AI 생성 미리보기
                 </span>
               </div>
-              <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">
+              <p className="whitespace-pre-line text-sm leading-relaxed text-stone-600">
                 {aiPreview.content}
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {(aiPreview.tags || []).map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700"
+                    className="rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-medium text-orange-700"
                   >
                     #{tag}
                   </span>
                 ))}
               </div>
-              <div className="flex flex-wrap justify-end gap-2 border-t border-slate-100 pt-3">
+              <div className="flex flex-wrap justify-end gap-2 border-t border-orange-100 pt-3">
                 <button
                   type="button"
                   onClick={handleGenerateAi}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-orange-200 px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-orange-50"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   다시 생성
@@ -347,7 +347,7 @@ export default function DraftsView({
                   type="button"
                   onClick={handleSaveAiPreview}
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-orange-700 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-800 disabled:opacity-50"
                 >
                   <Check className="h-3.5 w-3.5" />
                   {isSubmitting ? '저장 중...' : 'Firestore에 바로 저장'}
@@ -367,23 +367,23 @@ export default function DraftsView({
       {isAdmin && isFormOpen && (
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl border border-slate-300 bg-white p-6 shadow-sm"
+          className="space-y-4 rounded-2xl border border-orange-300 bg-[#fffdf9] p-6 shadow-sm"
         >
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-orange-950">
               {editingId ? '초고 수정하기' : '새 아이디어 · 초고 작성'}
             </h3>
             <button
               type="button"
               onClick={closeForm}
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              className="rounded-lg p-1.5 text-stone-400 hover:bg-orange-100 hover:text-stone-600"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+            <label className="mb-1.5 block text-xs font-semibold text-stone-700">
               제목
             </label>
             <input
@@ -392,12 +392,12 @@ export default function DraftsView({
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
               placeholder="예: 2026학년도 1학기 AI 교수법 세미나 기획안"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-400 focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-2.5 text-sm text-orange-950 focus:border-orange-400 focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+            <label className="mb-1.5 block text-xs font-semibold text-stone-700">
               내용
             </label>
             <textarea
@@ -406,12 +406,12 @@ export default function DraftsView({
               value={form.content}
               onChange={(e) => setForm({ ...form, content: e.target.value })}
               placeholder="핵심 아이디어나 초고 내용을 입력하세요..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-400 focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-2.5 text-sm text-orange-950 focus:border-orange-400 focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+            <label className="mb-1.5 block text-xs font-semibold text-stone-700">
               태그 (쉼표로 구분)
             </label>
             <input
@@ -419,7 +419,7 @@ export default function DraftsView({
               value={form.tagsText}
               onChange={(e) => setForm({ ...form, tagsText: e.target.value })}
               placeholder="예: 교수법, 워크숍, 초안"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-400 focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-2.5 text-sm text-orange-950 focus:border-orange-400 focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -427,14 +427,14 @@ export default function DraftsView({
             <button
               type="button"
               onClick={closeForm}
-              className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
+              className="rounded-xl border border-orange-200 px-4 py-2 text-sm font-medium text-stone-600 hover:bg-orange-50"
             >
               취소
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-orange-700 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-800 disabled:opacity-50"
             >
               <Check className="h-4 w-4" />
               {isSubmitting
@@ -448,7 +448,7 @@ export default function DraftsView({
       )}
 
       {isLoading ? (
-        <div className="rounded-2xl border border-slate-200 bg-white py-16 text-center text-sm text-slate-500">
+        <div className="rounded-2xl border border-orange-200 bg-white py-16 text-center text-sm text-stone-500">
           데이터를 불러오는 중입니다...
         </div>
       ) : drafts.length > 0 ? (
@@ -456,28 +456,28 @@ export default function DraftsView({
           {drafts.map((draft) => (
             <article
               key={draft.id}
-              className="flex flex-col justify-between rounded-2xl border border-sky-100/90 bg-white p-6 shadow-xs"
+              className="flex flex-col justify-between rounded-2xl border border-orange-100/90 bg-[#fffdf9] p-6 shadow-xs"
             >
               <div>
                 <div className="mb-2 flex items-start justify-between gap-3">
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-orange-950">
                     {draft.title}
                   </h3>
-                  <span className="shrink-0 text-xs text-slate-400">
+                  <span className="shrink-0 text-xs text-stone-400">
                     {draft.updatedAt}
                   </span>
                 </div>
-                <p className="mb-4 whitespace-pre-line text-sm leading-relaxed text-slate-600">
+                <p className="mb-4 whitespace-pre-line text-sm leading-relaxed text-stone-600">
                   {draft.content}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between border-t border-slate-100 pt-4">
+              <div className="flex items-center justify-between border-t border-orange-100 pt-4">
                 <div className="flex flex-wrap gap-1.5">
                   {(draft.tags || []).map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700"
+                      className="rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-medium text-orange-700"
                     >
                       #{tag}
                     </span>
@@ -490,7 +490,7 @@ export default function DraftsView({
                       type="button"
                       onClick={() => openEditForm(draft)}
                       aria-label="초고 수정"
-                      className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                      className="rounded-lg p-2 text-stone-500 transition-colors hover:bg-orange-100 hover:text-orange-950"
                     >
                       <Pencil className="h-4 w-4" />
                     </button>
@@ -498,7 +498,7 @@ export default function DraftsView({
                       type="button"
                       onClick={() => onDelete(draft.id)}
                       aria-label="초고 삭제"
-                      className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600"
+                      className="rounded-lg p-2 text-stone-500 transition-colors hover:bg-red-50 hover:text-red-600"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -509,12 +509,12 @@ export default function DraftsView({
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center">
-          <FileText className="mb-3 h-10 w-10 text-slate-300" />
-          <p className="text-base font-semibold text-slate-700">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-orange-300 bg-white py-16 text-center">
+          <FileText className="mb-3 h-10 w-10 text-stone-300" />
+          <p className="text-base font-semibold text-stone-700">
             등록된 아이디어·초고가 없습니다.
           </p>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-stone-500">
             {isAdmin
               ? '위 AI 초고 생성기나 "새 초고 작성" 버튼을 이용해 보세요.'
               : '관리자가 노트를 등록하면 이곳에 표시됩니다.'}

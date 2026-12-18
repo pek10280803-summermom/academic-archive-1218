@@ -142,7 +142,7 @@ export default function App() {
   return (
     <div
       className={`min-h-screen text-slate-800 transition-colors duration-300 ${
-        activeTab === 'lectures' ? 'bg-[#f2faf6]' : 'bg-[#f2f7fc]'
+        activeTab === 'lectures' ? 'bg-[#f2faf6]' : 'design-theme bg-orange-50'
       }`}
     >
       <Header
