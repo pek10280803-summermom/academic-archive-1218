@@ -1,41 +1,118 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  orderBy,
+  query,
+  serverTimestamp,
+  updateDoc,
+} from 'firebase/firestore';
 import Header from './components/Header';
 import ArchiveView from './components/ArchiveView';
 import DraftsView from './components/DraftsView';
 import { SAMPLE_ARCHIVE_ITEMS, SAMPLE_DRAFTS } from './data/sampleArchive';
+import { auth, db, googleProvider } from './firebase';
+import { isAdminUser } from './utils/auth';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('archive');
+  const [user, setUser] = useState(null);
   const [drafts, setDrafts] = useState(SAMPLE_DRAFTS);
+  const [isLoadingDrafts, setIsLoadingDrafts] = useState(true);
+  const [firestoreError, setFirestoreError] = useState('');
 
-  const handleAddDraft = ({ title, content, tags }) => {
+  const isAdmin = isAdminUser(user);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    const q = query(collection(db, 'drafts'), orderBy('createdAt', 'desc'));
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        const items = snapshot.docs.map((d) => ({
+          id: d.id,
+          ...d.data(),
+        }));
+        setDrafts(items);
+        setFirestoreError('');
+        setIsLoadingDrafts(false);
+      },
+      () => {
+        setDrafts(SAMPLE_DRAFTS);
+        setFirestoreError(
+          'Firestore 보안 규칙 설정 전이거나 연결할 수 없어 샘플 데이터를 표시합니다.',
+        );
+        setIsLoadingDrafts(false);
+      },
+    );
+    return () => unsubscribe();
+  }, []);
+
+  const handleLogin = async () => {
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (err) {
+      console.error('Google 로그인 실패:', err);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+    } catch (err) {
+      console.error('로그아웃 실패:', err);
+    }
+  };
+
+  const handleAddDraft = async ({ title, content, tags }) => {
+    if (!isAdmin) return;
     const today = new Date().toISOString().slice(0, 10);
-    const newDraft = {
-      id: `draft-${Date.now()}`,
+    await addDoc(collection(db, 'drafts'), {
       title,
       content,
       tags,
       updatedAt: today,
-    };
-    setDrafts((prev) => [newDraft, ...prev]);
+      createdAt: serverTimestamp(),
+      authorEmail: user.email,
+    });
   };
 
-  const handleUpdateDraft = (id, { title, content, tags }) => {
+  const handleUpdateDraft = async (id, { title, content, tags }) => {
+    if (!isAdmin) return;
     const today = new Date().toISOString().slice(0, 10);
-    setDrafts((prev) =>
-      prev.map((d) =>
-        d.id === id ? { ...d, title, content, tags, updatedAt: today } : d,
-      ),
-    );
+    await updateDoc(doc(db, 'drafts', id), {
+      title,
+      content,
+      tags,
+      updatedAt: today,
+    });
   };
 
-  const handleDeleteDraft = (id) => {
-    setDrafts((prev) => prev.filter((d) => d.id !== id));
+  const handleDeleteDraft = async (id) => {
+    if (!isAdmin) return;
+    await deleteDoc(doc(db, 'drafts', id));
   };
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Header activeTab={activeTab} onTabChange={setActiveTab} />
+      <Header
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        user={user}
+        isAdmin={isAdmin}
+        onLogin={handleLogin}
+        onLogout={handleLogout}
+      />
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         {activeTab === 'archive' ? (
@@ -43,6 +120,9 @@ export default function App() {
         ) : (
           <DraftsView
             drafts={drafts}
+            isAdmin={isAdmin}
+            isLoading={isLoadingDrafts}
+            error={firestoreError}
             onAdd={handleAddDraft}
             onUpdate={handleUpdateDraft}
             onDelete={handleDeleteDraft}
