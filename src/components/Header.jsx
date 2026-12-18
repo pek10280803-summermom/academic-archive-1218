@@ -1,4 +1,4 @@
-import { BookOpen, FileEdit, LogIn, LogOut, ShieldCheck } from 'lucide-react';
+import { BookOpen, Layers, LogIn, LogOut, ShieldCheck } from 'lucide-react';
 
 export default function Header({
   activeTab,
@@ -17,10 +17,10 @@ export default function Header({
           </div>
           <div>
             <h1 className="text-lg font-bold tracking-tight text-slate-900">
-              학술 자료 아카이브 &amp; 연구 노트
+              강의자료 &amp; 교안 설계 아카이브
             </h1>
             <p className="text-xs text-slate-500">
-              강의자료 · 논문 아카이브 및 아이디어 초고 관리
+              진행 중 강의자료 관리 및 수업교안 설계 중간 산출물
             </p>
           </div>
         </div>
@@ -29,27 +29,27 @@ export default function Header({
           <nav className="flex gap-1.5 rounded-xl bg-slate-100 p-1">
             <button
               type="button"
-              onClick={() => onTabChange('archive')}
+              onClick={() => onTabChange('lectures')}
               className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all ${
-                activeTab === 'archive'
+                activeTab === 'lectures'
                   ? 'bg-white text-slate-900 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <BookOpen className="h-4 w-4" />
-              연구 자료 목록
+              진행 중 강의자료
             </button>
             <button
               type="button"
-              onClick={() => onTabChange('drafts')}
+              onClick={() => onTabChange('design')}
               className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all ${
-                activeTab === 'drafts'
+                activeTab === 'design'
                   ? 'bg-white text-slate-900 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <FileEdit className="h-4 w-4" />
-              아이디어 · 초고
+              <Layers className="h-4 w-4" />
+              교안 설계 · 산출물
             </button>
           </nav>
 

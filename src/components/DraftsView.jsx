@@ -84,12 +84,12 @@ export default function DraftsView({
       <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-base font-bold text-slate-900">
-            아이디어 · 초고 노트
+            수업교안 설계 · 중간 산출물
           </h2>
           <p className="text-xs text-slate-500">
             {isAdmin
-              ? '관리자 권한으로 로그인되었습니다. 초고를 작성·수정·삭제할 수 있습니다.'
-              : '공개된 연구 아이디어와 초고를 열람할 수 있습니다. (작성·수정은 관리자 전용)'}
+              ? '아직 수업 전인 교안 아이디어와 중간 산출물을 자유롭게 작성·수정·삭제할 수 있습니다.'
+              : '수업교안 설계 과정의 중간 산출물을 열람할 수 있습니다. (작성·수정은 관리자 전용)'}
           </p>
         </div>
 

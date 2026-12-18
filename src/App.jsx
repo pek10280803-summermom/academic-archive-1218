@@ -19,8 +19,9 @@ import { auth, db, googleProvider } from './firebase';
 import { isAdminUser } from './utils/auth';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('archive');
+  const [activeTab, setActiveTab] = useState('lectures');
   const [user, setUser] = useState(null);
+  const [lectures, setLectures] = useState(SAMPLE_ARCHIVE_ITEMS);
   const [drafts, setDrafts] = useState(SAMPLE_DRAFTS);
   const [isLoadingDrafts, setIsLoadingDrafts] = useState(true);
   const [firestoreError, setFirestoreError] = useState('');
@@ -31,6 +32,22 @@ export default function App() {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
     });
+    return () => unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    const q = query(collection(db, 'lectures'), orderBy('createdAt', 'desc'));
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        if (!snapshot.empty) {
+          setLectures(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })));
+        }
+      },
+      () => {
+        setLectures(SAMPLE_ARCHIVE_ITEMS);
+      },
+    );
     return () => unsubscribe();
   }, []);
 
@@ -74,6 +91,25 @@ export default function App() {
     }
   };
 
+  const handleAddLecture = async (payload) => {
+    if (!isAdmin) return;
+    await addDoc(collection(db, 'lectures'), {
+      ...payload,
+      createdAt: serverTimestamp(),
+      authorEmail: user.email,
+    });
+  };
+
+  const handleUpdateLecture = async (id, payload) => {
+    if (!isAdmin) return;
+    await updateDoc(doc(db, 'lectures', id), payload);
+  };
+
+  const handleDeleteLecture = async (id) => {
+    if (!isAdmin) return;
+    await deleteDoc(doc(db, 'lectures', id));
+  };
+
   const handleAddDraft = async ({ title, content, tags }) => {
     if (!isAdmin) return;
     const today = new Date().toISOString().slice(0, 10);
@@ -115,8 +151,14 @@ export default function App() {
       />
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        {activeTab === 'archive' ? (
-          <ArchiveView items={SAMPLE_ARCHIVE_ITEMS} />
+        {activeTab === 'lectures' ? (
+          <ArchiveView
+            items={lectures}
+            isAdmin={isAdmin}
+            onAdd={handleAddLecture}
+            onUpdate={handleUpdateLecture}
+            onDelete={handleDeleteLecture}
+          />
         ) : (
           <DraftsView
             drafts={drafts}
