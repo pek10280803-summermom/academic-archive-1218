@@ -44,8 +44,8 @@ export default function Header({
               onClick={() => onTabChange('design')}
               className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all ${
                 activeTab === 'design'
-                  ? 'bg-sky-50 text-sky-800 shadow-sm ring-1 ring-sky-200/70'
-                  : 'text-slate-600 hover:text-sky-700'
+                  ? 'bg-orange-50 text-orange-800 shadow-sm ring-1 ring-orange-200/70'
+                  : 'text-slate-600 hover:text-orange-700'
               }`}
             >
               <Layers className="h-4 w-4" />
